@@ -1,0 +1,757 @@
+<title>Ventas B2B Coderhouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    color-scheme: light;
+    --page-bg: #f9f9f7;
+    --surface: #fcfcfb;
+    --surface-raised: #ffffff;
+    --ink-primary: #0b0b0b;
+    --ink-secondary: #52514e;
+    --ink-muted: #898781;
+    --gridline: #e6e5de;
+    --border: rgba(11,11,11,0.09);
+    --blue: #2a78d6;
+    --blue-soft: #cde2fb;
+    --orange: #eb6834;
+    --orange-soft: #fbdcd0;
+    --success: #006300;
+    --shadow: 0 1px 2px rgba(11,11,11,0.05), 0 10px 28px -14px rgba(11,11,11,0.16);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --page-bg: #0d0d0d;
+      --surface: #1a1a19;
+      --surface-raised: #202020;
+      --ink-primary: #ffffff;
+      --ink-secondary: #c3c2b7;
+      --ink-muted: #8f8d86;
+      --gridline: #2c2c2a;
+      --border: rgba(255,255,255,0.10);
+      --blue: #3987e5;
+      --blue-soft: #1c355a;
+      --orange: #d95926;
+      --orange-soft: #4a2415;
+      --success: #0ca30c;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 28px -14px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page-bg: #0d0d0d;
+    --surface: #1a1a19;
+    --surface-raised: #202020;
+    --ink-primary: #ffffff;
+    --ink-secondary: #c3c2b7;
+    --ink-muted: #8f8d86;
+    --gridline: #2c2c2a;
+    --border: rgba(255,255,255,0.10);
+    --blue: #3987e5;
+    --blue-soft: #1c355a;
+    --orange: #d95926;
+    --orange-soft: #4a2415;
+    --success: #0ca30c;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 28px -14px rgba(0,0,0,0.6);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--page-bg); color: var(--ink-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 24px 72px; }
+  h1, h2, h3, .eyebrow, .sec-num, .tab { font-family: "Sora", system-ui, sans-serif; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* --- Encabezado --- */
+  header.page-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 24px; flex-wrap: wrap; padding-bottom: 22px; margin-bottom: 0;
+  }
+  .eyebrow {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.09em;
+    text-transform: uppercase; color: var(--blue); margin: 0 0 8px;
+  }
+  h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px; text-wrap: balance; }
+  .page-head p { margin: 0; color: var(--ink-secondary); font-size: 14.5px; max-width: 56ch; }
+  .period-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--surface-raised); border: 1px solid var(--border);
+    border-radius: 999px; padding: 8px 16px; font-size: 13px;
+    color: var(--ink-secondary); white-space: nowrap; box-shadow: var(--shadow);
+  }
+  .period-tag strong { color: var(--ink-primary); font-weight: 600; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+
+  /* --- Pestañas --- */
+  .tabs {
+    display: flex; gap: 4px; border-bottom: 1px solid var(--border);
+    margin-bottom: 36px; overflow-x: auto;
+  }
+  .tab {
+    appearance: none; background: none; border: none; cursor: pointer;
+    font-size: 14.5px; font-weight: 600; color: var(--ink-muted);
+    padding: 12px 18px; border-bottom: 2px solid transparent;
+    margin-bottom: -1px; white-space: nowrap; transition: color .15s ease;
+  }
+  .tab:hover { color: var(--ink-secondary); }
+  .tab[aria-selected="true"] { color: var(--blue); border-bottom-color: var(--blue); }
+  .tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+  .panel[hidden] { display: none; }
+
+  /* --- Secciones --- */
+  section { margin-bottom: 52px; }
+  section:last-of-type { margin-bottom: 32px; }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; }
+  .sec-num {
+    font-size: 12px; font-weight: 700; color: var(--blue);
+    background: var(--blue-soft); border-radius: 6px;
+    padding: 4px 9px; letter-spacing: 0.04em; flex-shrink: 0;
+  }
+  .sec-head h2 { font-size: 21px; font-weight: 700; margin: 0 0 3px; letter-spacing: -0.01em; }
+  .sec-head .sec-sub { font-size: 13.5px; color: var(--ink-muted); margin: 0; max-width: 70ch; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px 24px 18px; box-shadow: var(--shadow);
+  }
+  .card h3 { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+  .card .card-sub { font-size: 12.5px; color: var(--ink-muted); margin: 0 0 18px; line-height: 1.5; }
+  .card h3 + .hbar-list, .card h3 + .single-plot { margin-top: 16px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stack { display: grid; gap: 12px; }
+
+  /* --- KPI destacados --- */
+  .kpi-featured { display: grid; grid-template-columns: 1.15fr 1fr 0.9fr; gap: 12px; }
+  .kpi-feature {
+    background: var(--surface); border: 1px solid var(--border);
+    border-top: 3px solid var(--blue); border-radius: 12px;
+    padding: 20px 22px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .feature-label { font-size: 12.5px; color: var(--ink-muted); margin: 0; font-weight: 600; letter-spacing: 0.02em; }
+  .feature-value { font-size: 38px; font-weight: 800; font-family: "Sora", system-ui, sans-serif; letter-spacing: -0.015em; margin: 4px 0 0; line-height: 1; }
+  .feature-sub { font-size: 12.5px; color: var(--ink-secondary); margin: 8px 0 0; line-height: 1.5; }
+  .dual { display: flex; gap: 28px; margin-top: 4px; }
+  .dual .item .dl { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 4px; }
+  .dual .item .dv { font-size: 27px; font-weight: 700; font-family: "Sora", system-ui, sans-serif; line-height: 1; margin: 0; letter-spacing: -0.01em; }
+  .dual .item.muted .dv { color: var(--ink-secondary); font-weight: 600; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px 14px; min-width: 0; }
+  .kpi .label { font-size: 11.5px; color: var(--ink-muted); margin: 0 0 9px; line-height: 1.3; min-height: 28px; }
+  .kpi .value { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; }
+  .kpi .sub { font-size: 11.5px; color: var(--ink-secondary); margin-top: 6px; }
+  .kpi .sub.good { color: var(--success); }
+
+  /* --- Barras horizontales --- */
+  .hbar-list { display: flex; flex-direction: column; gap: 10px; }
+  .hbar-row { display: grid; grid-template-columns: 152px 1fr 78px; align-items: center; gap: 10px; }
+  .hbar-row .name { font-size: 13px; color: var(--ink-primary); line-height: 1.3; }
+  .hbar-row .name.trunc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hbar-track { background: var(--gridline); border-radius: 4px; height: 16px; position: relative; overflow: hidden; }
+  .hbar-fill { height: 100%; border-radius: 4px; transition: filter .15s ease; }
+  .hbar-fill:hover { filter: brightness(1.08); }
+  .hbar-row .val { font-size: 12.5px; color: var(--ink-secondary); text-align: right; white-space: nowrap; }
+  .hbar-list.wide-name .hbar-row { grid-template-columns: 190px 1fr 78px; }
+
+  /* --- Barras verticales --- */
+  .single-plot { position: relative; height: 172px; margin: 0 8px 0 44px; }
+  .grid-lines { position: absolute; inset: 0; }
+  .grid-lines .gl { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--gridline); }
+  .grid-lines .gl span { position: absolute; left: -44px; top: -7px; width: 38px; text-align: right; font-size: 10.5px; color: var(--ink-muted); }
+  .single-bars { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-around; padding: 0 6px; gap: 8px; }
+  .single-bars .col { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 100%; position: relative; }
+  .single-bars .bar-fill { width: 58%; max-width: 36px; border-radius: 4px 4px 0 0; background: var(--blue); position: relative; transition: filter .15s ease; }
+  .single-bars .col.pair .bar-fill { width: 44%; max-width: 26px; }
+  .single-bars .bar-fill:hover { filter: brightness(1.08); }
+  .single-bars .bar-val { position: absolute; top: -19px; left: 50%; transform: translateX(-50%); font-size: 11.5px; color: var(--ink-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .avg-line { position: absolute; left: 0; right: 0; border-top: 1.5px dashed var(--orange); z-index: 3; }
+  .avg-line span {
+    position: absolute; right: 0; top: -17px; font-size: 10.5px;
+    color: var(--orange); font-weight: 600;
+    background: var(--surface); padding: 1px 4px; border-radius: 3px;
+  }
+  .x-labels { display: flex; justify-content: space-around; margin: 10px 8px 0 44px; gap: 8px; }
+  .x-labels span { flex: 1; text-align: center; font-size: 11.5px; color: var(--ink-muted); }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; margin: 0 0 16px; }
+  .legend .li { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-secondary); }
+  .legend .sw { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+  /* --- Ranking de rango --- */
+  .range-chart { display: flex; flex-direction: column; gap: 18px; }
+  .range-row { display: grid; grid-template-columns: 216px 1fr 58px; align-items: center; gap: 14px; }
+  .range-legend { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+  .range-legend .li { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-secondary); }
+  .range-legend .mk-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
+  .range-legend .mk-avg { width: 2px; height: 14px; background: var(--blue); flex-shrink: 0; }
+  .range-legend .mk-span { width: 22px; height: 5px; border-radius: 3px; background: var(--blue-soft); flex-shrink: 0; }
+  .range-row .rname { min-width: 0; }
+  .range-row .rname .rn { font-size: 13px; color: var(--ink-primary); line-height: 1.25; display: flex; align-items: center; gap: 7px; }
+  .range-row .rname .rn .rk { font-size: 10.5px; font-weight: 700; color: var(--ink-muted); font-variant-numeric: tabular-nums; min-width: 13px; }
+  .range-row .rname .rmeta { font-size: 10.5px; color: var(--ink-muted); margin-top: 3px; padding-left: 20px; }
+  .range-track { position: relative; height: 22px; }
+  .range-track .rbase { position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: var(--gridline); }
+  .range-track .rtick { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--gridline); }
+  .range-track .rspan { position: absolute; top: 50%; transform: translateY(-50%); height: 5px; border-radius: 3px; background: var(--blue-soft); }
+  .range-track .rdot {
+    position: absolute; top: 50%; width: 2px; height: 20px; background: var(--blue);
+    transform: translate(-50%, -50%); box-shadow: -2px 0 0 var(--surface), 2px 0 0 var(--surface);
+  }
+  .range-track .cdot {
+    position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--orange); transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px var(--surface); transition: transform .12s ease;
+  }
+  .range-track .cdot:hover { transform: translate(-50%, -50%) scale(1.35); z-index: 4; }
+  .range-track .rhit { position: absolute; top: -5px; bottom: -5px; left: 0; right: 0; }
+  .range-row .rval { font-size: 14px; font-weight: 700; color: var(--ink-primary); text-align: right; font-variant-numeric: tabular-nums; }
+  .range-axis { display: flex; justify-content: space-between; margin: 12px 58px 0 230px; font-size: 10.5px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .disclaimer { margin-top: 12px; font-size: 11.5px; color: var(--ink-muted); font-style: italic; line-height: 1.5; }
+
+  .callout { margin-top: 16px; padding: 12px 14px; background: var(--blue-soft); border-radius: 10px; font-size: 12.5px; color: var(--ink-secondary); line-height: 1.55; }
+  .callout strong { color: var(--ink-primary); }
+
+  table.dtable { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.dtable th, table.dtable td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--gridline); }
+  table.dtable th:first-child, table.dtable td:first-child { text-align: left; }
+  table.dtable th { color: var(--ink-muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+  table.dtable td { color: var(--ink-secondary); }
+  table.dtable tr:last-child td { border-bottom: none; }
+  table.dtable td.lead { color: var(--ink-primary); font-weight: 600; }
+  .scroll-x { overflow-x: auto; }
+
+  .tooltip {
+    position: fixed; pointer-events: none; background: var(--ink-primary); color: var(--page-bg);
+    font-size: 12px; padding: 7px 10px; border-radius: 7px; box-shadow: var(--shadow);
+    z-index: 50; opacity: 0; transition: opacity .1s ease; white-space: nowrap; line-height: 1.5;
+  }
+  .tooltip.show { opacity: 1; }
+  .tooltip .t-title { font-weight: 600; margin-bottom: 3px; }
+
+  footer { padding-top: 22px; border-top: 1px solid var(--border); font-size: 12px; color: var(--ink-muted); line-height: 1.7; }
+
+  @media (max-width: 900px) {
+    .two-col, .kpi-featured { grid-template-columns: 1fr; }
+    .kpi-row { grid-template-columns: repeat(2, 1fr) !important; }
+    .range-row { grid-template-columns: 150px 1fr 52px; }
+    .range-axis { margin-left: 164px; margin-right: 52px; }
+    .hbar-row, .hbar-list.wide-name .hbar-row { grid-template-columns: 120px 1fr 72px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Coderhouse · Ventas B2B</p>
+      <h1 id="h-titulo">Ventas B2B</h1>
+      <p id="h-bajada"></p>
+    </div>
+    <div class="period-tag"><span class="dot"></span> <strong id="h-periodo"></strong></div>
+  </header>
+
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="paneles"></div>
+
+  <footer id="pie"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+const D = {"abiertos": {"titulo": "Cursos Abiertos", "bajada": "Empresas que compran cupos en comisiones abiertas.", "unidad": "cupo", "unidad_pl": "cupos", "periodo": {"desde": "Abril", "hasta": "Agosto", "anio": 2026}, "tc": 1500, "totales": {"facturado": 46399, "ars_txt": "60.703.929", "usd_directo_txt": "5.930", "mediana": 315, "promedio": 552, "base_mediana": 76, "cupos": 409, "usd_por_cupo": 113, "base_cupos": 81, "compradoras": 84, "filas": 139, "leads": 119, "leads_cotiz": 110, "leads_compra": 64, "cierre": 53.8, "cotiz_pct": 92.4}, "caja": [{"mes": "Abril", "usd": 16863, "compras": 29, "cupos": 123}, {"mes": "Mayo", "usd": 9731, "compras": 17, "cupos": 91}, {"mes": "Junio", "usd": 6295, "compras": 17, "cupos": 95}, {"mes": "Julio", "usd": 7377, "compras": 15, "cupos": 68}, {"mes": "Agosto", "usd": 3033, "compras": 6, "cupos": 32}], "embudo": [{"mes": "Abril", "corto": "Abr", "leads": 40, "compras": 25, "cierre": 62.5}, {"mes": "Mayo", "corto": "May", "leads": 32, "compras": 17, "cierre": 53.1}, {"mes": "Junio", "corto": "Jun", "leads": 23, "compras": 13, "cierre": 56.5}, {"mes": "Julio", "corto": "Jul", "leads": 17, "compras": 6, "cierre": 35.3}, {"mes": "Agosto", "corto": "Ago", "leads": 7, "compras": 3, "cierre": 42.9}], "pareto": [{"n": 5, "pct": 24.9, "usd": 10760, "base": 43299}, {"n": 10, "pct": 41.5, "usd": 17972, "base": 43299}, {"n": 20, "pct": 63.9, "usd": 27662, "base": 43299}, {"n": 25, "pct": 71.6, "usd": 31004, "base": 43299}], "top_empresas": [{"n": "Banco Comafi", "usd": 2470, "cupos": 24, "compras": 1}, {"n": "BICE Fideicomisos", "usd": 2468, "cupos": 26, "compras": 2}, {"n": "Ediciones Granica", "usd": 2297, "cupos": 31, "compras": 2}, {"n": "La Nación", "usd": 1813, "cupos": 20, "compras": 1}, {"n": "Pilay", "usd": 1712, "cupos": 19, "compras": 3}, {"n": "Edenor", "usd": 1685, "cupos": 14, "compras": 3}, {"n": "Enlight", "usd": 1641, "cupos": 9, "compras": 1}, {"n": "Fiserv", "usd": 1333, "cupos": 10, "compras": 2}, {"n": "Provincia NET", "usd": 1295, "cupos": 9, "compras": 3}, {"n": "Flashbox Delivery", "usd": 1258, "cupos": 7, "compras": 1}], "canales": [{"n": "Mail directo", "leads": 62, "compras": 37, "cierre": 59.7, "ticket": 629, "unit": 110, "usd": 20751}, {"n": "Cotización", "leads": 32, "compras": 20, "cierre": 62.5, "ticket": 544, "unit": 138, "usd": 9788}, {"n": "Formulario web", "leads": 25, "compras": 7, "cierre": 28.0, "ticket": 271, "unit": 116, "usd": 1625}], "cursos_cupos": [{"n": "Excel", "cupos": 43, "usd": 3188, "unit": 74, "emps": [{"e": "Jet Cargo", "c": 10, "u": 73}, {"e": "Ediciones Granica", "c": 31, "u": 74}, {"e": "C&E Construcciones", "c": 1, "u": 82}, {"e": "BUHL SA", "c": 1, "u": 82}]}, {"n": "Creación de Contenido IA", "cupos": 27, "usd": 2962, "unit": 110, "emps": [{"e": "DPEC Corrientes", "c": 15, "u": 80}, {"e": "EDET", "c": 1, "u": 120}, {"e": "Nación Servicios", "c": 5, "u": 120}, {"e": "Western Union / Pago Facil SEPSA", "c": 3, "u": 150}, {"e": "Unisimon", "c": 2, "u": 170}, {"e": "UTEC Uruguay", "c": 1, "u": 252}]}, {"n": "IA Automation", "cupos": 23, "usd": 3931, "unit": 171, "emps": [{"e": "Primary Argentina SA", "c": 1, "u": 120}, {"e": "EPE Santa Fe", "c": 1, "u": 120}, {"e": "IAPSER Seguros", "c": 3, "u": 120}, {"e": "Nexo Agente de Mercado", "c": 1, "u": 180}, {"e": "Flashbox Delivery", "c": 7, "u": 180}, {"e": "Enlight", "c": 9, "u": 182}, {"e": "Interfase Global", "c": 1, "u": 253}]}, {"n": "AI Agents", "cupos": 22, "usd": 2382, "unit": 108, "emps": [{"e": "Pxsol", "c": 10, "u": 105}, {"e": "Avicola Pimpollo SRL", "c": 6, "u": 111}, {"e": "CELTA", "c": 6, "u": 111}]}, {"n": "Power BI", "cupos": 21, "usd": 1714, "unit": 82, "emps": [{"e": "Santillana", "c": 4, "u": 80}, {"e": "Transporte Don Antonio", "c": 4, "u": 82}, {"e": "ACA Asociación de Cooperativas Argentinas", "c": 8, "u": 82}, {"e": "A.D. Barbieri", "c": 3, "u": 82}, {"e": "Banco Patagonia", "c": 2, "u": 82}]}, {"n": "Data Analytics", "cupos": 16, "usd": 2481, "unit": 155, "emps": [{"e": "Cetrogar", "c": 1, "u": 113}, {"e": "Gestam", "c": 1, "u": 141}, {"e": "Grupo Ruze / Vial Truck", "c": 7, "u": 141}, {"e": "SanCor Salud (Asociacion Mutual)", "c": 2, "u": 141}, {"e": "Dpec", "c": 4, "u": 176}, {"e": "Petrotandil", "c": 1, "u": 254}]}, {"n": "Marketing / CM", "cupos": 8, "usd": 826, "unit": 103, "emps": [{"e": "Lomanegra", "c": 1, "u": 84}, {"e": "Agencia Emisarios", "c": 1, "u": 106}, {"e": "UTHGRA", "c": 6, "u": 106}]}, {"n": "Introducción a la IA", "cupos": 6, "usd": 632, "unit": 105, "emps": [{"e": "AUSA", "c": 1, "u": 56}, {"e": "Fundacion Alianza / Agencia Judia para Israel", "c": 1, "u": 56}, {"e": "Medios Alterados", "c": 4, "u": 130}]}], "cursos_usd": [{"n": "IA Automation", "cupos": 23, "usd": 3931, "unit": 171, "emps": [{"e": "Primary Argentina SA", "c": 1, "u": 120}, {"e": "EPE Santa Fe", "c": 1, "u": 120}, {"e": "IAPSER Seguros", "c": 3, "u": 120}, {"e": "Nexo Agente de Mercado", "c": 1, "u": 180}, {"e": "Flashbox Delivery", "c": 7, "u": 180}, {"e": "Enlight", "c": 9, "u": 182}, {"e": "Interfase Global", "c": 1, "u": 253}]}, {"n": "Excel", "cupos": 43, "usd": 3188, "unit": 74, "emps": [{"e": "Jet Cargo", "c": 10, "u": 73}, {"e": "Ediciones Granica", "c": 31, "u": 74}, {"e": "C&E Construcciones", "c": 1, "u": 82}, {"e": "BUHL SA", "c": 1, "u": 82}]}, {"n": "Creación de Contenido IA", "cupos": 27, "usd": 2962, "unit": 110, "emps": [{"e": "DPEC Corrientes", "c": 15, "u": 80}, {"e": "EDET", "c": 1, "u": 120}, {"e": "Nación Servicios", "c": 5, "u": 120}, {"e": "Western Union / Pago Facil SEPSA", "c": 3, "u": 150}, {"e": "Unisimon", "c": 2, "u": 170}, {"e": "UTEC Uruguay", "c": 1, "u": 252}]}, {"n": "Data Analytics", "cupos": 16, "usd": 2481, "unit": 155, "emps": [{"e": "Cetrogar", "c": 1, "u": 113}, {"e": "Gestam", "c": 1, "u": 141}, {"e": "Grupo Ruze / Vial Truck", "c": 7, "u": 141}, {"e": "SanCor Salud (Asociacion Mutual)", "c": 2, "u": 141}, {"e": "Dpec", "c": 4, "u": 176}, {"e": "Petrotandil", "c": 1, "u": 254}]}, {"n": "AI Agents", "cupos": 22, "usd": 2382, "unit": 108, "emps": [{"e": "Pxsol", "c": 10, "u": 105}, {"e": "Avicola Pimpollo SRL", "c": 6, "u": 111}, {"e": "CELTA", "c": 6, "u": 111}]}, {"n": "Power BI", "cupos": 21, "usd": 1714, "unit": 82, "emps": [{"e": "Santillana", "c": 4, "u": 80}, {"e": "Transporte Don Antonio", "c": 4, "u": 82}, {"e": "ACA Asociación de Cooperativas Argentinas", "c": 8, "u": 82}, {"e": "A.D. Barbieri", "c": 3, "u": 82}, {"e": "Banco Patagonia", "c": 2, "u": 82}]}, {"n": "Marketing / CM", "cupos": 8, "usd": 826, "unit": 103, "emps": [{"e": "Lomanegra", "c": 1, "u": 84}, {"e": "Agencia Emisarios", "c": 1, "u": 106}, {"e": "UTHGRA", "c": 6, "u": 106}]}, {"n": "Product Manager", "cupos": 4, "usd": 732, "unit": 183, "emps": [{"e": "Mercedes-Benz Camiones y Buses", "c": 2, "u": 132}, {"e": "Tiendainglesa", "c": 2, "u": 234}]}], "ranking": [{"n": "Product Manager", "cupos": 4, "usd": 732, "unit": 183, "emps": [{"e": "Mercedes-Benz Camiones y Buses", "c": 2, "u": 132}, {"e": "Tiendainglesa", "c": 2, "u": 234}]}, {"n": "IA Automation", "cupos": 23, "usd": 3931, "unit": 171, "emps": [{"e": "Primary Argentina SA", "c": 1, "u": 120}, {"e": "EPE Santa Fe", "c": 1, "u": 120}, {"e": "IAPSER Seguros", "c": 3, "u": 120}, {"e": "Nexo Agente de Mercado", "c": 1, "u": 180}, {"e": "Flashbox Delivery", "c": 7, "u": 180}, {"e": "Enlight", "c": 9, "u": 182}, {"e": "Interfase Global", "c": 1, "u": 253}]}, {"n": "Data Analytics", "cupos": 16, "usd": 2481, "unit": 155, "emps": [{"e": "Cetrogar", "c": 1, "u": 113}, {"e": "Gestam", "c": 1, "u": 141}, {"e": "Grupo Ruze / Vial Truck", "c": 7, "u": 141}, {"e": "SanCor Salud (Asociacion Mutual)", "c": 2, "u": 141}, {"e": "Dpec", "c": 4, "u": 176}, {"e": "Petrotandil", "c": 1, "u": 254}]}, {"n": "Creación de Contenido IA", "cupos": 27, "usd": 2962, "unit": 110, "emps": [{"e": "DPEC Corrientes", "c": 15, "u": 80}, {"e": "EDET", "c": 1, "u": 120}, {"e": "Nación Servicios", "c": 5, "u": 120}, {"e": "Western Union / Pago Facil SEPSA", "c": 3, "u": 150}, {"e": "Unisimon", "c": 2, "u": 170}, {"e": "UTEC Uruguay", "c": 1, "u": 252}]}, {"n": "AI Agents", "cupos": 22, "usd": 2382, "unit": 108, "emps": [{"e": "Pxsol", "c": 10, "u": 105}, {"e": "Avicola Pimpollo SRL", "c": 6, "u": 111}, {"e": "CELTA", "c": 6, "u": 111}]}, {"n": "Introducción a la IA", "cupos": 6, "usd": 632, "unit": 105, "emps": [{"e": "AUSA", "c": 1, "u": 56}, {"e": "Fundacion Alianza / Agencia Judia para Israel", "c": 1, "u": 56}, {"e": "Medios Alterados", "c": 4, "u": 130}]}, {"n": "Marketing / CM", "cupos": 8, "usd": 826, "unit": 103, "emps": [{"e": "Lomanegra", "c": 1, "u": 84}, {"e": "Agencia Emisarios", "c": 1, "u": 106}, {"e": "UTHGRA", "c": 6, "u": 106}]}, {"n": "Power BI", "cupos": 21, "usd": 1714, "unit": 82, "emps": [{"e": "Santillana", "c": 4, "u": 80}, {"e": "Transporte Don Antonio", "c": 4, "u": 82}, {"e": "ACA Asociación de Cooperativas Argentinas", "c": 8, "u": 82}, {"e": "A.D. Barbieri", "c": 3, "u": 82}, {"e": "Banco Patagonia", "c": 2, "u": 82}]}, {"n": "Excel", "cupos": 43, "usd": 3188, "unit": 74, "emps": [{"e": "Jet Cargo", "c": 10, "u": 73}, {"e": "Ediciones Granica", "c": 31, "u": 74}, {"e": "C&E Construcciones", "c": 1, "u": 82}, {"e": "BUHL SA", "c": 1, "u": 82}]}], "ranking_escala": 280, "buckets": [{"n": "1–3 cupos", "empresas": 49, "cupos": 74, "pct": 18.1}, {"n": "4–6 cupos", "empresas": 13, "cupos": 62, "pct": 15.2}, {"n": "7–10 cupos", "empresas": 10, "cupos": 88, "pct": 21.5}, {"n": "11+ cupos", "empresas": 9, "cupos": 185, "pct": 45.2}], "base_cupos": 81}, "cerrados": {"titulo": "Cursos Cerrados", "bajada": "Propuestas de capacitación in company y workshops a medida.", "unidad": "propuesta", "unidad_pl": "propuestas", "periodo": {"desde": "Abril", "hasta": "Agosto", "anio": 2026}, "tc": 1500, "totales": {"facturado": 80916, "cotizado": 298080, "win_valor": 27.1, "mediana": 3807, "promedio": 4495, "base_mediana": 18, "cupos": 404, "base_cupos": 16, "usd_por_cupo": 200, "compradoras": 19, "filas": 91, "leads": 91, "leads_cotiz": 88, "leads_compra": 19, "cierre": 20.9, "cotiz_pct": 96.7}, "caja": [{"mes": "Abril", "usd": 18573, "compras": 3, "cupos": 0}, {"mes": "Mayo", "usd": 5444, "compras": 3, "cupos": 0}, {"mes": "Junio", "usd": 22680, "compras": 6, "cupos": 0}, {"mes": "Julio", "usd": 6606, "compras": 1, "cupos": 0}, {"mes": "Agosto", "usd": 27613, "compras": 6, "cupos": 0}], "embudo": [{"mes": "Abril", "corto": "Abr", "leads": 22, "compras": 8, "cierre": 36.4}, {"mes": "Mayo", "corto": "May", "leads": 19, "compras": 2, "cierre": 10.5}, {"mes": "Junio", "corto": "Jun", "leads": 20, "compras": 3, "cierre": 15.0}, {"mes": "Julio", "corto": "Jul", "leads": 14, "compras": 1, "cierre": 7.1}, {"mes": "Agosto", "corto": "Ago", "leads": 16, "compras": 5, "cierre": 31.2}], "valor": [{"mes": "Abril", "corto": "Abr", "cot": 63811, "ven": 38396, "win": 60.2}, {"mes": "Mayo", "corto": "May", "cot": 64001, "ven": 2702, "win": 4.2}, {"mes": "Junio", "corto": "Jun", "cot": 83216, "ven": 12206, "win": 14.7}, {"mes": "Julio", "corto": "Jul", "cot": 40499, "ven": 2224, "win": 5.5}, {"mes": "Agosto", "corto": "Ago", "cot": 46553, "ven": 25389, "win": 54.5}], "pareto": [{"n": 5, "pct": 47.8, "usd": 38694, "base": 80916}, {"n": 10, "pct": 73.7, "usd": 59673, "base": 80916}], "top_empresas": [{"n": "Coresa", "usd": 8500, "cupos": null, "compras": null}, {"n": "Hellmann", "usd": 7960, "cupos": 50, "compras": null}, {"n": "Boreal", "usd": 7887, "cupos": 41, "compras": null}, {"n": "Mercedes Benz", "usd": 7741, "cupos": 20, "compras": null}, {"n": "Claro", "usd": 6606, "cupos": 71, "compras": null}, {"n": "Telefilms", "usd": 4811, "cupos": 35, "compras": null}, {"n": "Honda", "usd": 4574, "cupos": null, "compras": null}, {"n": "Fenicio", "usd": 3980, "cupos": 15, "compras": null}, {"n": "Adidas", "usd": 3962, "cupos": 10, "compras": null}, {"n": "Jubilación Bapro", "usd": 3652, "cupos": 40, "compras": null}], "tipos": [{"n": "Curso in company", "leads": 78, "compras": 16, "cierre": 20.5, "ticket": 4397, "usd": 70348}, {"n": "Workshop", "leads": 13, "compras": 3, "cierre": 23.1, "ticket": 3523, "usd": 10569}], "cursos_demanda": [{"n": "IA (general)", "v": 14}, {"n": "Excel", "v": 12}, {"n": "Power BI", "v": 8}, {"n": "IA Automation", "v": 7}, {"n": "Herramientas de IA", "v": 6}, {"n": "Marketing / CM", "v": 4}, {"n": "Tableau", "v": 4}, {"n": "Negociación / Liderazgo", "v": 3}], "cursos_venta": [{"n": "Excel", "usd": 27368, "cierres": 5, "emps": [{"e": "Mercedes Benz", "u": 7741}, {"e": "Minor Hotels", "u": 2355}, {"e": "Telefilms", "u": 4811}, {"e": "Honda", "u": 4574}, {"e": "Boreal", "u": 7887}]}, {"n": "Marketing / CM", "usd": 19086, "cierres": 3, "emps": [{"e": "Claro", "u": 6606}, {"e": "Fenicio", "u": 3980}, {"e": "Coresa", "u": 8500}]}, {"n": "Tableau", "usd": 6010, "cierres": 2, "emps": [{"e": "Estafeta", "u": 3308}, {"e": "Gire", "u": 2702}]}, {"n": "Microsoft / Office", "usd": 3652, "cierres": 1, "emps": [{"e": "Jubilación Bapro", "u": 3652}]}, {"n": "Data Analytics", "usd": 3150, "cierres": 1, "emps": [{"e": "Jerarquicos Salud", "u": 3150}]}, {"n": "IA Automation", "usd": 2872, "cierres": 1, "emps": [{"e": "Branson", "u": 2872}]}, {"n": "Creación de Contenido IA", "usd": 1890, "cierres": 1, "emps": [{"e": "Tarjeta Naranja", "u": 1890}]}], "ranking": [{"n": "IA Automation", "cupos": 10, "usd": 2870, "unit": 287, "emps": [{"e": "Branson", "c": 10, "u": 287}]}, {"n": "Data Analytics", "cupos": 15, "usd": 3150, "unit": 210, "emps": [{"e": "Jerarquicos Salud", "c": 15, "u": 210}]}, {"n": "Excel", "cupos": 111, "usd": 22762, "unit": 205, "emps": [{"e": "Telefilms", "c": 35, "u": 137}, {"e": "Minor Hotels", "c": 15, "u": 157}, {"e": "Boreal", "c": 41, "u": 192}, {"e": "Mercedes Benz", "c": 20, "u": 387}]}, {"n": "Creación de Contenido IA", "cupos": 10, "usd": 1890, "unit": 189, "emps": [{"e": "Tarjeta Naranja", "c": 10, "u": 189}]}, {"n": "Tableau", "cupos": 32, "usd": 6004, "unit": 188, "emps": [{"e": "Gire", "c": 18, "u": 150}, {"e": "Estafeta", "c": 14, "u": 236}]}, {"n": "Marketing / CM", "cupos": 86, "usd": 10578, "unit": 123, "emps": [{"e": "Claro", "c": 71, "u": 93}, {"e": "Fenicio", "c": 15, "u": 265}]}, {"n": "Microsoft / Office", "cupos": 40, "usd": 3640, "unit": 91, "emps": [{"e": "Jubilación Bapro", "c": 40, "u": 91}]}], "ranking_escala": 450, "buckets": [{"n": "Hasta $2.000", "cupos": 36432, "pct": 12.2, "propuestas": 21}, {"n": "$2.000–4.000", "cupos": 139793, "pct": 46.9, "propuestas": 55}, {"n": "$4.000–7.000", "cupos": 44757, "pct": 15.0, "propuestas": 9}, {"n": "$7.000+", "cupos": 89099, "pct": 29.9, "propuestas": 9}]}};
+
+if (!D) {
+  document.querySelector('.wrap').innerHTML =
+    '<p style="font-family:system-ui;padding:40px">Esta es la plantilla vacía. ' +
+    'Generá el reporte con:<br><code>python3 generar_reporte.py abiertos.xlsx cerrados.xlsx</code></p>';
+} else {
+(function () {
+  const tooltip = document.getElementById('tooltip');
+  const n0 = (v) => Math.round(v).toLocaleString('es-AR');
+  const p1 = (v) => v.toFixed(1).replace('.', ',') + '%';
+  const money = (v) => '$' + n0(v);
+  const el = (tag, cls, html) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html !== undefined) e.innerHTML = html;
+    return e;
+  };
+
+  function showTip(e, title, value) {
+    tooltip.innerHTML = '<div class="t-title">' + title + '</div>' + value;
+    tooltip.classList.add('show');
+    tooltip.style.left = (e.clientX + 14) + 'px';
+    tooltip.style.top = (e.clientY - 12) + 'px';
+  }
+  const hideTip = () => tooltip.classList.remove('show');
+  function hover(node, title, body) {
+    node.addEventListener('mousemove', (e) => showTip(e, title, body));
+    node.addEventListener('mouseleave', hideTip);
+  }
+
+  /* ---------- componentes ---------- */
+
+  function card(titulo, sub) {
+    const c = el('div', 'card');
+    c.appendChild(el('h3', null, titulo));
+    if (sub) c.appendChild(el('p', 'card-sub', sub));
+    return c;
+  }
+
+  function hbars(items, opts) {
+    opts = opts || {};
+    const box = el('div', 'hbar-list' + (opts.wide ? ' wide-name' : ''));
+    if (!items.length) return box;
+    const max = Math.max(...items.map(i => i.v));
+    items.forEach(it => {
+      const row = el('div', 'hbar-row');
+      const w = it.v <= 0 ? 1.5 : (it.v / max * 100);
+      row.innerHTML =
+        '<div class="name' + (opts.trunc ? ' trunc' : '') + '" title="' + it.n + '">' + it.n + '</div>' +
+        '<div class="hbar-track"><div class="hbar-fill" style="width:' + w + '%;background:' +
+          (it.v <= 0 ? 'var(--gridline)' : (opts.color || 'var(--blue)')) + ';"></div></div>' +
+        '<div class="val num">' + it.label + '</div>';
+      hover(row.querySelector('.hbar-fill'), it.n, it.tip);
+      box.appendChild(row);
+    });
+    return box;
+  }
+
+  /* series: [{label, color}], items: [{n, x, vals:[], labels:[], tips:[]}] */
+  function vbars(items, max, fmtY, series) {
+    const box = el('div');
+    const plot = el('div', 'single-plot');
+    const grid = el('div', 'grid-lines');
+    [0, 0.5, 1].forEach(f => {
+      const gl = el('div', 'gl', '<span>' + fmtY(max * f) + '</span>');
+      gl.style.bottom = (f * 100) + '%';
+      grid.appendChild(gl);
+    });
+    plot.appendChild(grid);
+    const bars = el('div', 'single-bars');
+    items.forEach(it => {
+      const col = el('div', 'col' + (it.vals.length > 1 ? ' pair' : ''));
+      it.vals.forEach((v, i) => {
+        const f = el('div', 'bar-fill');
+        f.style.height = (v <= 0 ? 1 : v / max * 100) + '%';
+        f.style.background = v <= 0 ? 'var(--gridline)' : series[i].color;
+        if (it.labels && it.labels[i] && it.vals.length === 1) {
+          f.appendChild(el('span', 'bar-val', it.labels[i]));
+        }
+        hover(f, it.n, (series.length > 1 ? series[i].label + ': ' : '') + it.tips[i]);
+        col.appendChild(f);
+      });
+      bars.appendChild(col);
+    });
+    plot.appendChild(bars);
+    box.appendChild(plot);
+    const xs = el('div', 'x-labels');
+    items.forEach(it => xs.appendChild(el('span', null, it.x)));
+    box.appendChild(xs);
+    box.__grid = grid;
+    return box;
+  }
+
+  function legend(series) {
+    const l = el('div', 'legend');
+    series.forEach(s => l.appendChild(el('div', 'li',
+      '<span class="sw" style="background:' + s.color + '"></span>' + s.label)));
+    return l;
+  }
+
+  function tabla(cols, rows) {
+    const box = el('div', 'scroll-x');
+    const t = el('table', 'dtable');
+    t.style.minWidth = (cols.length * 95) + 'px';
+    t.innerHTML = '<thead><tr>' + cols.map(c => '<th>' + c + '</th>').join('') + '</tr></thead>';
+    const tb = el('tbody');
+    rows.forEach(r => tb.appendChild(el('tr', null,
+      r.map((c, i) => '<td class="' + (i === 0 ? 'lead' : 'num') + '">' + c + '</td>').join(''))));
+    t.appendChild(tb);
+    box.appendChild(t);
+    return box;
+  }
+
+  function rangeChart(ranking, escala, unidad) {
+    const box = el('div');
+    box.appendChild(el('div', 'range-legend',
+      '<div class="li"><span class="mk-dot"></span>Precio que pagó cada empresa</div>' +
+      '<div class="li"><span class="mk-avg"></span>Promedio del curso</div>' +
+      '<div class="li"><span class="mk-span"></span>Rango de precios cobrados</div>'));
+    const rc = el('div', 'range-chart');
+    ranking.forEach((c, i) => {
+      const min = c.emps[0].u, max = c.emps[c.emps.length - 1].u;
+      const row = el('div', 'range-row');
+      row.innerHTML =
+        '<div class="rname"><div class="rn"><span class="rk">' + (i + 1) + '</span>' + c.n + '</div>' +
+        '<div class="rmeta">' + c.cupos + ' ' + unidad + ' · ' + c.emps.length +
+          (c.emps.length === 1 ? ' empresa' : ' empresas') + ' · ' + money(c.usd) + '</div></div>' +
+        '<div class="range-track"><div class="rbase"></div>' +
+          [0, 0.25, 0.5, 0.75, 1].map(f => '<div class="rtick" style="left:' + (f * 100) + '%"></div>').join('') +
+          '<div class="rspan" style="left:' + (min / escala * 100) + '%;width:' +
+            Math.max((max - min) / escala * 100, 1.2) + '%;"></div>' +
+          '<div class="rhit"></div>' +
+          '<div class="rdot" style="left:' + (c.unit / escala * 100) + '%;"></div>' +
+        '</div><div class="rval">' + money(c.unit) + '</div>';
+      const track = row.querySelector('.range-track');
+      const vistos = {};
+      c.emps.forEach(emp => {
+        const d = el('div', 'cdot');
+        d.style.left = (emp.u / escala * 100) + '%';
+        const k = String(emp.u);
+        vistos[k] = (vistos[k] || 0) + 1;
+        const pila = vistos[k] - 1;
+        if (pila > 0) d.style.marginTop = (pila % 2 === 1 ? -1 : 1) * Math.ceil(pila / 2) * 9 + 'px';
+        d.addEventListener('mousemove', (e) => { e.stopPropagation();
+          showTip(e, emp.e, '<strong>' + money(emp.u) + '</strong> por ' + unidad.replace(/s$/, '') +
+            ' · ' + emp.c + ' ' + unidad + '<br>' + c.n); });
+        d.addEventListener('mouseleave', hideTip);
+        track.appendChild(d);
+      });
+      hover(row.querySelector('.rhit'), c.n,
+        'Promedio <strong>' + money(c.unit) + '</strong><br>Se cobró entre ' + money(min) +
+        ' y ' + money(max) + '<br>' + c.cupos + ' ' + unidad + ' · ' + money(c.usd));
+      rc.appendChild(row);
+    });
+    box.appendChild(rc);
+    const ax = el('div', 'range-axis');
+    [0, 0.25, 0.5, 0.75, 1].forEach(f => ax.appendChild(el('span', null, money(escala * f))));
+    box.appendChild(ax);
+    return box;
+  }
+
+  function seccion(num, titulo, sub) {
+    const s = el('section');
+    s.appendChild(el('div', 'sec-head',
+      '<span class="sec-num">' + num + '</span><div><h2>' + titulo + '</h2>' +
+      (sub ? '<p class="sec-sub">' + sub + '</p>' : '') + '</div>'));
+    return s;
+  }
+
+  /* ---------- render de un panel ---------- */
+
+  function render(d, esCerrados) {
+    const T = d.totales;
+    const wrap = el('div');
+    const AZUL = 'var(--blue)', NARANJA = 'var(--orange)';
+
+    /* ===== 01 ===== */
+    const s1 = seccion('01', esCerrados ? 'Ventas y evolución' : 'Facturación y evolución',
+      esCerrados ? 'Los montos mensuales van por fecha de cierre.'
+                 : 'Los montos mensuales van por fecha de factura (vista de caja).');
+    const st1 = el('div', 'stack');
+
+    const feat = el('div', 'kpi-featured');
+    const f1 = el('div', 'kpi-feature');
+    f1.innerHTML = '<p class="feature-label">' + (esCerrados ? 'Total vendido (USD)' : 'Total facturado (USD)') +
+      '</p><p class="feature-value num">' + money(T.facturado) + '</p>' +
+      '<p class="feature-sub">' + (esCerrados
+        ? 'Sobre ' + money(T.cotizado) + ' cotizados en todo el período: se cerró el <strong>' +
+          p1(T.win_valor) + ' del valor propuesto</strong>.'
+        : '$' + T.ars_txt + ' ARS al TC de referencia de $' + n0(d.tc) +
+          (T.usd_directo_txt !== '0' ? ' + $' + T.usd_directo_txt + ' facturados directo en USD' : '')) +
+      '</p>';
+    feat.appendChild(f1);
+    const f2 = el('div', 'kpi-feature');
+    f2.innerHTML = '<p class="feature-label">Ticket por empresa (USD)</p>' +
+      '<div class="dual"><div class="item"><p class="dl">Mediana</p><p class="dv num">' +
+      money(T.mediana) + '</p></div><div class="item muted"><p class="dl">Promedio</p>' +
+      '<p class="dv num">' + money(T.promedio) + '</p></div></div>' +
+      '<p class="feature-sub">Sobre ' + T.base_mediana + ' operaciones con monto cargado.</p>';
+    feat.appendChild(f2);
+
+    const f3 = el('div', 'kpi-feature');
+    f3.innerHTML = '<p class="feature-label">' + (esCerrados ? 'Cupos estimados' : 'Cupos') + '</p>' +
+      '<p class="feature-value num">' + n0(T.cupos) + '</p>' +
+      '<p class="feature-sub">' + money(T.usd_por_cupo) + ' promedio por cupo' +
+      (esCerrados
+        ? '. Participantes de los programas cerrados, sobre ' + T.base_cupos + ' de ' +
+          T.compradoras + ' cierres con el dato cargado.'
+        : '.') + '</p>';
+    feat.appendChild(f3);
+    st1.appendChild(feat);
+
+    const cCaja = card(esCerrados ? 'Ventas por mes de cierre' : 'Facturación mensual por fecha de factura');
+    cCaja.appendChild(hbars(d.caja.map(m => ({
+      n: m.mes, v: m.usd, label: money(m.usd),
+      tip: m.compras + (m.compras === 1 ? ' cierre' : ' cierres') +
+           (m.cupos ? ' · ' + m.cupos + ' cupos' : ''),
+    }))));
+    st1.appendChild(cCaja);
+
+    const dosC = el('div', 'two-col');
+    const cPar = card('Concentración de cartera', 'Qué porcentaje del total explican las cuentas más grandes.');
+    cPar.appendChild(hbars(d.pareto.map(p => ({
+      n: 'Top ' + p.n + ' empresas', v: p.pct, label: p1(p.pct),
+      tip: 'USD ' + n0(p.usd) + ' de ' + n0(p.base),
+    }))));
+    const p10 = d.pareto.find(p => p.n === 10) || d.pareto[d.pareto.length - 1];
+    if (p10) cPar.appendChild(el('div', 'callout',
+      'Las <strong>' + p10.n + ' empresas más grandes</strong> son el ' +
+      Math.round(p10.n / T.compradoras * 100) + '% de las compradoras y explican el <strong>' +
+      p1(p10.pct) + ' del total</strong>.'));
+    dosC.appendChild(cPar);
+
+    const cTop = card('Top empresas', 'Las ' + d.top_empresas.length + ' operaciones de mayor monto, en USD.');
+    cTop.appendChild(hbars(d.top_empresas.map(e => ({
+      n: e.n, v: e.usd, label: money(e.usd),
+      tip: (e.cupos ? e.cupos + ' ' + (esCerrados ? 'participantes' : 'cupos') : 'sin dato de volumen') +
+           (e.compras > 1 ? ' · ' + e.compras + ' compras' : ''),
+    })), { trunc: true }));
+    dosC.appendChild(cTop);
+    st1.appendChild(dosC);
+    s1.appendChild(st1);
+    wrap.appendChild(s1);
+
+    /* ===== 02 ===== */
+    const s2 = seccion('02', esCerrados ? 'Embudo y valor propuesto' : 'Atribución y evolución del embudo',
+      'Las empresas se cuentan en el mes en que consultaron por primera vez.');
+    const st2 = el('div', 'stack');
+
+    const kpis = el('div', 'kpi-row');
+    const filasKpi = [
+      [esCerrados ? 'Propuestas pedidas' : 'Leads reales del período', n0(T.leads), ''],
+      [esCerrados ? 'Cotizadas con precio' : 'Cotizadas', n0(T.leads_cotiz), p1(T.cotiz_pct) + ' del total'],
+      [esCerrados ? 'Empresas que compraron' : 'Compras sobre leads reales', n0(T.leads_compra),
+       p1(T.cierre) + ' de cierre', 'good'],
+    ];
+    if (esCerrados) {
+      filasKpi.push(['Valor cotizado (USD)', money(T.cotizado), 'se cerró el ' + p1(T.win_valor)]);
+    }
+    kpis.style.gridTemplateColumns = 'repeat(' + filasKpi.length + ', 1fr)';
+    filasKpi.forEach(([l, v, s, cls]) => {
+      kpis.appendChild(el('div', 'kpi', '<p class="label">' + l + '</p><p class="value num">' + v +
+        '</p>' + (s ? '<p class="sub' + (cls ? ' ' + cls : '') + '">' + s + '</p>' : '')));
+    });
+    st2.appendChild(kpis);
+
+    const dos2 = el('div', 'two-col');
+    const maxLeads = Math.max(...d.embudo.map(m => m.leads));
+    const cLeads = card(esCerrados ? 'Propuestas mes a mes' : 'Leads mes a mes',
+      esCerrados ? 'Empresas que pidieron una propuesta cada mes.' : 'Consultas nuevas que entraron cada mes.');
+    cLeads.appendChild(vbars(d.embudo.map(m => ({
+      n: m.mes, x: m.corto, vals: [m.leads], labels: [String(m.leads)],
+      tips: [m.leads + ' consultas · ' + m.compras + ' cierres'],
+    })), maxLeads, v => n0(v), [{ color: AZUL }]));
+    const prim = d.embudo[0], ult = d.embudo[d.embudo.length - 1];
+    if (prim && ult && prim !== ult) {
+      const dif = Math.round((1 - ult.leads / prim.leads) * 100);
+      cLeads.appendChild(el('div', 'callout', dif > 0
+        ? 'La demanda entrante cayó <strong>' + dif + '%</strong> entre ' + prim.mes + ' y ' + ult.mes + '.'
+        : 'La demanda entrante creció <strong>' + Math.abs(dif) + '%</strong> entre ' + prim.mes + ' y ' + ult.mes + '.'));
+    }
+    dos2.appendChild(cLeads);
+
+    const maxC = Math.ceil(Math.max(...d.embudo.map(m => m.cierre)) / 10) * 10;
+    const cCierre = card('% de cierre por mes',
+      'Cierres ÷ consultas del mes. Línea punteada: promedio del período (' + p1(T.cierre) + ').');
+    const vC = vbars(d.embudo.map(m => ({
+      n: m.mes, x: m.corto, vals: [m.cierre], labels: [p1(m.cierre)],
+      tips: [m.compras + ' cierres de ' + m.leads + ' consultas'],
+    })), maxC, v => Math.round(v) + '%', [{ color: AZUL }]);
+    const avg = el('div', 'avg-line', '<span>' + p1(T.cierre) + '</span>');
+    avg.style.bottom = (T.cierre / maxC * 100) + '%';
+    vC.__grid.appendChild(avg);
+    cCierre.appendChild(vC);
+    const peor = d.embudo.reduce((a, b) => (b.cierre < a.cierre ? b : a));
+    cCierre.appendChild(el('div', 'callout', '<strong>' + peor.mes +
+      '</strong> marca el peor cierre del período con <strong>' + p1(peor.cierre) + '</strong>: ' +
+      peor.compras + ' de ' + peor.leads + ' consultas.'));
+    dos2.appendChild(cCierre);
+    st2.appendChild(dos2);
+
+    if (esCerrados) {
+      const S = [{ label: 'Cotizado', color: AZUL }, { label: 'Vendido', color: NARANJA }];
+      const maxV = Math.max(...d.valor.map(m => Math.max(m.cot, m.ven)));
+      const cVal = card('Cotizado contra vendido, mes a mes',
+        'Cuánta plata se propuso y cuánta se cerró, según el mes en que entró la consulta.');
+      cVal.appendChild(legend(S));
+      cVal.appendChild(vbars(d.valor.map(m => ({
+        n: m.mes, x: m.corto, vals: [m.cot, m.ven],
+        tips: [money(m.cot), money(m.ven) + ' (' + p1(m.win) + ' del cotizado)'],
+      })), maxV, v => (v < 1000 ? '$' + n0(v) : '$' + Math.round(v / 1000) + 'k'), S));
+      const mejorV = d.valor.reduce((a, b) => (b.win > a.win ? b : a));
+      const peorV = d.valor.filter(m => m.cot > 0).reduce((a, b) => (b.win < a.win ? b : a));
+      cVal.appendChild(el('div', 'callout',
+        'En todo el período se propusieron <strong>' + money(T.cotizado) + '</strong> y se cerraron <strong>' +
+        money(T.facturado) + '</strong>: el <strong>' + p1(T.win_valor) + ' del valor cotizado</strong>. ' +
+        'El mejor mes fue ' + mejorV.mes + ' con ' + p1(mejorV.win) + '; el peor, ' + peorV.mes +
+        ' con ' + p1(peorV.win) + '.'));
+      st2.appendChild(cVal);
+
+      const cTipo = card('Conversión y ticket por tipo de propuesta',
+        'Cursos in company contra workshops.');
+      cTipo.appendChild(tabla(['Tipo', 'Propuestas', 'Cierres', '% de cierre', 'Ticket promedio', 'Vendido'],
+        d.tipos.map(t => [t.n, t.leads, t.compras, p1(t.cierre), money(t.ticket), money(t.usd)])));
+      st2.appendChild(cTipo);
+    } else {
+      const cCan = card('Conversión y ticket por canal de origen',
+        'Cada canal con su tasa de cierre y el ticket promedio que deja cuando cierra.');
+      cCan.appendChild(tabla(['Canal', 'Leads', 'Compras', '% de cierre', 'Ticket promedio', 'USD por cupo'],
+        d.canales.map(c => [c.n, c.leads, c.compras, p1(c.cierre), money(c.ticket), money(c.unit)])));
+      const peorCan = d.canales.reduce((a, b) => (b.cierre < a.cierre ? b : a));
+      const mejorCan = d.canales.reduce((a, b) => (b.cierre > a.cierre ? b : a));
+      const mayor = d.canales[0];
+      cCan.appendChild(el('div', 'callout', '<strong>' + peorCan.n +
+        '</strong> es el canal más flojo: convierte al ' + p1(peorCan.cierre) + ' y deja tickets de ' +
+        money(peorCan.ticket) + '. En el otro extremo, <strong>' + mejorCan.n + '</strong> cierra al ' +
+        p1(mejorCan.cierre) + '. <strong>' + mayor.n + '</strong> concentra ' + money(mayor.usd) + ', el ' +
+        Math.round(mayor.usd / T.facturado * 100) + '% de toda la facturación.'));
+      st2.appendChild(cCan);
+    }
+    s2.appendChild(st2);
+    wrap.appendChild(s2);
+
+    /* ===== 03 ===== */
+    const s3 = seccion('03', 'Datos de los cursos', 'Qué se vende, en qué volumen y a qué precio.');
+    const st3 = el('div', 'stack');
+
+    const dos3 = el('div', 'two-col');
+    if (esCerrados) {
+      const cDem = card('Cursos más pedidos', 'Cantidad de propuestas que incluyeron cada curso.');
+      cDem.appendChild(hbars(d.cursos_demanda.map(c => ({
+        n: c.n, v: c.v, label: c.v + (c.v === 1 ? ' propuesta' : ' propuestas'),
+        tip: c.v + ' propuestas cotizadas',
+      })), { wide: true, trunc: true }));
+      dos3.appendChild(cDem);
+
+      const cVen = card('Cursos que más facturan', 'Volumen generado por curso, en USD.');
+      cVen.appendChild(hbars(d.cursos_venta.map(c => ({
+        n: c.n, v: c.usd, label: money(c.usd),
+        tip: c.cierres + (c.cierres === 1 ? ' cierre' : ' cierres'),
+      })), { wide: true, trunc: true, color: NARANJA }));
+      dos3.appendChild(cVen);
+    } else {
+      const cCup = card('Cupos más solicitados', 'Volumen de asientos vendidos por curso.');
+      cCup.appendChild(hbars(d.cursos_cupos.map(c => ({
+        n: c.n, v: c.cupos, label: c.cupos + ' cupos',
+        tip: c.emps.length + ' empresas · ' + money(c.unit) + ' por cupo',
+      })), { wide: true, trunc: true }));
+      dos3.appendChild(cCup);
+
+      const cRev = card('Cursos que más facturan', 'Volumen generado por curso, en USD.');
+      cRev.appendChild(hbars(d.cursos_usd.map(c => ({
+        n: c.n, v: c.usd, label: money(c.usd),
+        tip: c.cupos + ' cupos · ' + money(c.unit) + ' por cupo',
+      })), { wide: true, trunc: true, color: NARANJA }));
+      dos3.appendChild(cRev);
+    }
+    st3.appendChild(dos3);
+
+    if (d.ranking && d.ranking.length) {
+      const unidad = esCerrados ? 'participantes' : 'cupos';
+      const uni = esCerrados ? 'participante' : 'cupo';
+      const cRank = card('Ranking por valor del ' + uni,
+        'Cuánto ingreso deja cada ' + uni + ' vendido, de mayor a menor. Cada punto naranja es una empresa: ' +
+        'pasá el mouse para ver quién es, cuántos ' + unidad + ' compró y a cuánto le salió cada uno.');
+      cRank.appendChild(rangeChart(d.ranking, d.ranking_escala, unidad));
+      if (d.ranking.length >= 2) {
+        const alto = d.ranking[0], bajo = d.ranking[d.ranking.length - 1];
+        const disp = d.ranking.reduce((a, b) => {
+          const sa = a.emps[a.emps.length - 1].u - a.emps[0].u;
+          const sb = b.emps[b.emps.length - 1].u - b.emps[0].u;
+          return sb > sa ? b : a;
+        });
+        let txt = '<strong>' + alto.n + '</strong> encabeza el ranking con ' + money(alto.unit) +
+          ' por ' + uni + ', contra ' + money(bajo.unit) + ' de <strong>' + bajo.n + '</strong> — una diferencia de ' +
+          (Math.round(alto.unit / bajo.unit * 10) / 10).toString().replace('.', ',') + '×.';
+        if (disp.emps.length > 1) {
+          txt += ' La mayor dispersión está en <strong>' + disp.n + '</strong>: el precio va de ' +
+            money(disp.emps[0].u) + ' a ' + money(disp.emps[disp.emps.length - 1].u) + ' según el cliente.';
+        }
+        cRank.appendChild(el('div', 'callout', txt));
+      }
+      cRank.appendChild(el('div', 'disclaimer',
+        'Es precio de venta, no margen: la planilla no registra costos por curso, así que el margen real ' +
+        'puede diferir de este orden.'));
+      st3.appendChild(cRank);
+    }
+
+    if (esCerrados) {
+      const maxB = Math.ceil(Math.max(...d.buckets.map(b => b.propuestas)) / 5) * 5;
+      const cB = card('Tamaño de las propuestas', 'Cuántas propuestas hubo en cada rango de monto cotizado.');
+      cB.appendChild(vbars(d.buckets.map(b => ({
+        n: b.n, x: b.n, vals: [b.propuestas], labels: [String(b.propuestas)],
+        tips: [b.propuestas + ' propuestas · ' + p1(b.pct) + ' del valor cotizado'],
+      })), maxB, v => n0(v), [{ color: AZUL }]));
+      const grande = d.buckets[d.buckets.length - 1];
+      cB.appendChild(el('div', 'callout', 'Las propuestas de más de $7.000 son ' + grande.propuestas +
+        ' y concentran el <strong>' + p1(grande.pct) + ' del valor cotizado</strong> del período.'));
+      st3.appendChild(cB);
+    } else {
+      const maxB = Math.ceil(Math.max(...d.buckets.map(b => b.empresas)) / 10) * 10;
+      const cB = card('Tamaño de compra por empresa', 'Cantidad de cupos comprados por empresa.');
+      cB.appendChild(vbars(d.buckets.map(b => ({
+        n: b.n, x: b.n, vals: [b.empresas], labels: [String(b.empresas)],
+        tips: [b.empresas + ' empresas · ' + b.cupos + ' cupos (' + p1(b.pct) + ' del total)'],
+      })), maxB, v => n0(v), [{ color: AZUL }]));
+      const G = d.buckets[d.buckets.length - 1], C = d.buckets[0];
+      cB.appendChild(el('div', 'callout', '<strong>' + G.empresas + ' empresas</strong> compraron 11 o más ' +
+        'cupos: son el ' + Math.round(G.empresas / d.base_cupos * 100) + '% de las compradoras y concentran el <strong>' +
+        p1(G.pct) + ' de todos los cupos vendidos</strong>. Las ' + C.empresas +
+        ' más chicas, con 1 a 3 cupos, suman apenas el ' + p1(C.pct) + '.'));
+      st3.appendChild(cB);
+    }
+    s3.appendChild(st3);
+    wrap.appendChild(s3);
+
+    return wrap;
+  }
+
+  /* ---------- pestañas ---------- */
+
+  const claves = Object.keys(D);
+  const tabs = document.getElementById('tabs');
+  const paneles = document.getElementById('paneles');
+
+  claves.forEach((k, i) => {
+    const d = D[k];
+    const b = el('button', 'tab', d.titulo);
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', () => activar(k));
+    tabs.appendChild(b);
+
+    const p = el('div', 'panel');
+    p.id = 'panel-' + k;
+    p.setAttribute('role', 'tabpanel');
+    if (i !== 0) p.hidden = true;
+    p.appendChild(render(d, k === 'cerrados'));
+    paneles.appendChild(p);
+  });
+
+  function activar(clave) {
+    claves.forEach((k, i) => {
+      const sel = k === clave;
+      tabs.children[i].setAttribute('aria-selected', sel ? 'true' : 'false');
+      document.getElementById('panel-' + k).hidden = !sel;
+    });
+    const d = D[clave];
+    document.getElementById('h-titulo').textContent = d.titulo;
+    document.getElementById('h-bajada').textContent = d.bajada;
+    document.getElementById('h-periodo').textContent =
+      d.periodo.desde + ' – ' + d.periodo.hasta + ' ' + d.periodo.anio;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  const tcs = claves.map(k => n0(D[k].tc));
+  document.getElementById('pie').innerHTML =
+    'Fuente: registros de ventas B2B de Coderhouse, revisados empresa por empresa. ' +
+    'Montos en ARS convertidos a USD al tipo de cambio de referencia de $' + tcs[0] + '; ' +
+    'los montos en otras monedas, al tipo de cambio promedio del período. ' +
+    'Reporte generado automáticamente desde las planillas de Ventas B2B.';
+
+  activar(claves[0]);
+})();
+}
+</script>
