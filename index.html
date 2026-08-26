@@ -250,7 +250,58 @@
 </style>
 
 <div class="wrap">
-  <header class="page-head">
+  <style>
+#authGateOverlay{position:fixed;inset:0;background:#0f172a;display:flex;align-items:center;justify-content:center;z-index:99999;font-family:system-ui,-apple-system,sans-serif;}
+#authGateBox{background:#fff;padding:2.5rem;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.3);width:100%;max-width:340px;}
+#authGateBox h2{margin:0 0 .25rem;font-size:1.25rem;color:#0f172a;}
+#authGateBox p{margin:0 0 1.25rem;font-size:.85rem;color:#64748b;}
+#authGateBox label{display:block;font-size:.8rem;font-weight:600;color:#334155;margin-bottom:.3rem;}
+#authGateBox input{width:100%;box-sizing:border-box;padding:.6rem .7rem;margin-bottom:1rem;border:1px solid #cbd5e1;border-radius:6px;font-size:.95rem;}
+#authGateBox button{width:100%;padding:.7rem;background:#2563eb;color:#fff;border:none;border-radius:6px;font-size:.95rem;font-weight:600;cursor:pointer;}
+#authGateBox button:hover{background:#1d4ed8;}
+#authGateError{color:#dc2626;font-size:.82rem;margin-top:.6rem;display:none;}
+#authGatedContent{display:none;}
+</style>
+<div id="authGateOverlay">
+  <div id="authGateBox">
+    <h2>Acceso restringido</h2>
+    <p>Ingres&aacute; las credenciales para ver el reporte.</p>
+    <form id="authGateForm">
+      <label for="authGateUser">Usuario</label>
+      <input type="text" id="authGateUser" autocomplete="username" required>
+      <label for="authGatePass">Contrase&ntilde;a</label>
+      <input type="password" id="authGatePass" autocomplete="current-password" required>
+      <button type="submit">Ingresar</button>
+      <div id="authGateError">Usuario o contrase&ntilde;a incorrectos.</div>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+  var VALID_USER = "b2b-coderhouse";
+  var VALID_HASH = "a26e30ada31f37c81d3adfca31a403f0be2442a64d0a61e05002397d2b1734cf";
+  async function sha256(text){
+    var enc = new TextEncoder().encode(text);
+    var buf = await crypto.subtle.digest("SHA-256", enc);
+    return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+  }
+  document.getElementById("authGateForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var u = document.getElementById("authGateUser").value.trim();
+    var p = document.getElementById("authGatePass").value;
+    var errEl = document.getElementById("authGateError");
+    var hash = await sha256(p);
+    if(u === VALID_USER && hash === VALID_HASH){
+      document.getElementById("authGateOverlay").style.display = "none";
+      document.getElementById("authGatedContent").style.display = "";
+    } else {
+      errEl.style.display = "block";
+    }
+  });
+})();
+</script>
+<div id="authGatedContent">
+<header class="page-head">
     <div>
       <p class="eyebrow">Coderhouse · Ventas B2B</p>
       <h1 id="h-titulo">Ventas B2B</h1>
@@ -755,3 +806,5 @@ if (!D) {
 })();
 }
 </script>
+
+</div>
