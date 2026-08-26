@@ -293,7 +293,7 @@
     var hash = await sha256(p);
     if(u === VALID_USER && hash === VALID_HASH){
       document.getElementById("authGateOverlay").style.display = "none";
-      document.getElementById("authGatedContent").style.display = "";
+      document.getElementById("authGatedContent").style.display = "block";
     } else {
       errEl.style.display = "block";
     }
